@@ -1,0 +1,12 @@
+# Same schedule as config/simulation_experiment.yaml, but the attacker is released
+# 40 s later (evade at 80 s) to observe a longer ground-target protection phase.
+simulation_experiment_controller:
+  ros__parameters:
+    experiment_type: complete
+    defenders_takeoff_time: 10.0
+    evader_takeoff_time: 10.0
+    encirclement_time: 18.0
+    start_limo_time: 25.0
+    evade_time: 80.0
+    evader_desengage: 160.0
+    land_time: 240.0
