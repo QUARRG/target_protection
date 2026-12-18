@@ -1,0 +1,16 @@
+<!--
+  Minimal stand-in for the project's adapted limo_description/mujoco/limo.xml
+  (not published). CrazySim only requires a mocap body named "LIMO"; its pose
+  is streamed over UDP by target_protection's sim_point_mass node.
+  Dimensions approximate the AgileX LIMO (0.32 x 0.22 x 0.25 m).
+-->
+<mujoco model="limo">
+  <worldbody>
+    <body name="LIMO" mocap="true" pos="0 0 0">
+      <geom name="chassis" type="box" size="0.16 0.11 0.06" pos="0 0 0.09"
+            rgba="0.15 0.15 0.15 1" contype="0" conaffinity="0"/>
+      <geom name="top" type="box" size="0.10 0.08 0.04" pos="0 0 0.19"
+            rgba="0.8 0.1 0.1 1" contype="0" conaffinity="0"/>
+    </body>
+  </worldbody>
+</mujoco>

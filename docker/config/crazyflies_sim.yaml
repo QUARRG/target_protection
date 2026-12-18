@@ -1,0 +1,78 @@
+# CrazySim configuration for the target_protection simulation (3 defenders + 1 attacker).
+# Derived from the crazyflies.yaml of the "simulation" branch of
+# https://github.com/dimitriasilveria/crazyswarm2 (commit 9b606a0), keeping only the
+# enabled vehicles. UDP ports must be consecutive from 19850 in YAML order;
+# initial positions are overwritten by the launch file's randomized layout.
+fileversion: 3
+
+robots:
+  C23:
+    enabled: true
+    uri: udp://127.0.0.1:19850
+    initial_position: [0.0, 0.0, 0.0]
+    type: C10X
+    role: evader
+  C24:
+    enabled: true
+    uri: udp://127.0.0.1:19851
+    initial_position: [0.0, 0.0, 0.0]
+    type: C10X
+    role: pursuer
+  C25:
+    enabled: true
+    uri: udp://127.0.0.1:19852
+    initial_position: [0.0, 0.0, 0.0]
+    type: C10X
+    role: pursuer
+  C26:
+    enabled: true
+    uri: udp://127.0.0.1:19853
+    initial_position: [0.0, 0.0, 0.0]
+    type: C10X
+    role: pursuer
+
+robot_types:
+  C10X:
+    motion_capture:
+      enabled: true
+      marker: C10X
+      dynamics: default
+    big_quad: false
+    battery:
+      voltage_warning: 3.4  # V
+      voltage_critical: 3.2  # V
+
+all:
+  firmware_logging:
+    enabled: true
+    default_topics:
+      pose:
+        frequency: 10  # Hz
+      status:
+        frequency: 1  # Hz
+      odom:
+        frequency: 10
+  firmware_params:
+    commander:
+      enHighLevel: 1
+    stabilizer:
+      estimator: 2  # 1: complementary, 2: kalman
+      controller: 1  # 1: PID, 2: mellinger
+    posCtlPid:
+      xKp: 0.8
+      xKi: 0.0
+      xKd: 0.05
+      yKp: 0.8
+      yKi: 0.0
+      yKd: 0.05
+      zKp: 2.0
+      zKi: 0.05
+      zKd: 0.1
+    locSrv:
+      extPosStdDev: 1e-3
+      extQuatStdDev: 0.5e-1
+    kalman:
+      resetEstimation: 1
+  broadcasts:
+    num_repeats: 15
+    delay_between_repeats_ms: 1
